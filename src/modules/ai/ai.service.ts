@@ -90,7 +90,7 @@ async function callModel(prompt: string): Promise<string> {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
           contents: [{ role: "user", parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.3, maxOutputTokens: 1000, responseMimeType: "application/json" },
+                    generationConfig: { maxOutputTokens: 4096, responseMimeType: "application/json" },
         }),
         signal: controller.signal,
       },

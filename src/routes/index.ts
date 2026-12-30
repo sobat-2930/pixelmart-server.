@@ -16,18 +16,23 @@ import wishlistRouter from "../modules/wishlist/wishlist.routes";
 
 export const apiRouter = Router();
 
+// Public routes first, so no guarded router can ever intercept them.
+apiRouter.use("/", sellersRouter);
 apiRouter.use("/categories", categoriesRouter);
 apiRouter.use("/products", productsRouter);
 apiRouter.use("/reviews", reviewsRouter);
 apiRouter.use("/contact", contactRouter);
+apiRouter.use("/ai", aiRouter);
+apiRouter.use("/downloads", downloadsRouter);
+
+// Role guarded routers, each one only under its own prefix.
 apiRouter.use("/buyer", buyerRouter);
 apiRouter.use("/wishlist", wishlistRouter);
-apiRouter.use("/downloads", downloadsRouter);
 apiRouter.use("/coupons", couponsRouter);
+apiRouter.use("/seller-applications", sellerApplicationsRouter);
+apiRouter.use("/seller", sellerRouter);
 apiRouter.use("/admin/coupons", adminCouponsRouter);
 apiRouter.use("/admin", adminRouter);
-apiRouter.use("/ai", aiRouter);
-apiRouter.use("/seller", sellerRouter);
-apiRouter.use("/seller-applications", sellerApplicationsRouter);
+
+// Checkout and payment routes carry their own per-route guards.
 apiRouter.use("/", checkoutRouter);
-apiRouter.use("/", sellersRouter);

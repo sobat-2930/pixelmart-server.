@@ -3,14 +3,17 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "build": "tsc",
-    "start": "node dist/server.js",
-    "typecheck": "tsc --noEmit",
-    "seed": "tsx src/scripts/seed.ts",
-    "set-role": "tsx src/scripts/set-role.ts"
-  },
+"scripts": {
+  "dev": "tsx watch src/server.ts",
+  "build": "tsc",
+  "start": "node dist/server.js",
+  "typecheck": "tsc --noEmit",
+  "seed": "tsx src/scripts/seed.ts",
+  "set-role": "tsx src/scripts/set-role.ts",
+  "reset-password": "tsx src/scripts/reset-password.ts",
+  "seed:reviews": "tsx src/scripts/seed-reviews.ts",
+  "ai-test": "tsx src/scripts/ai-test.ts"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",

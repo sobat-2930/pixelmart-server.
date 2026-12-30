@@ -18,6 +18,8 @@ const schema = z.object({
     (value) => value === undefined || value.length >= 16,
     "DOWNLOAD_SECRET must be at least 16 characters",
   ),
+  AI_API_KEY: optionalText,
+  AI_MODEL: optionalText,
 });
 
 const parsed = schema.safeParse(process.env);
@@ -39,6 +41,7 @@ const clientOrigins = parsed.data.CLIENT_URL.split(",")
 
 export const env = {
   ...parsed.data,
+   AI_MODEL: parsed.data.AI_MODEL ?? "gemini-3.5-flash-lite",
   DOWNLOAD_SECRET: downloadSecret,
   AUTH_URL: parsed.data.AUTH_URL.replace(/\/$/, ""),
   CLIENT_ORIGINS: clientOrigins,
