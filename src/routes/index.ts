@@ -1,4 +1,6 @@
 import { Router } from "express";
+import adminRouter from "../modules/admin/admin.routes";
+import aiRouter from "../modules/ai/ai.routes";
 import buyerRouter from "../modules/buyer/buyer.routes";
 import categoriesRouter from "../modules/categories/categories.routes";
 import checkoutRouter from "../modules/checkout/checkout.routes";
@@ -7,10 +9,10 @@ import couponsRouter, { adminCouponsRouter } from "../modules/coupons/coupons.ro
 import downloadsRouter from "../modules/downloads/downloads.routes";
 import productsRouter from "../modules/products/products.routes";
 import reviewsRouter from "../modules/reviews/reviews.routes";
+import sellerApplicationsRouter from "../modules/seller-applications/seller-applications.routes";
+import sellerRouter from "../modules/sellers/sellers.routes";
 import sellersRouter from "../modules/sellers/sellers.routes";
 import wishlistRouter from "../modules/wishlist/wishlist.routes";
-import sellerRouter from "../modules/sellers/sellers.routes";
-import sellerApplicationsRouter from "../modules/seller-applications/seller-applications.routes";
 
 export const apiRouter = Router();
 
@@ -23,7 +25,9 @@ apiRouter.use("/wishlist", wishlistRouter);
 apiRouter.use("/downloads", downloadsRouter);
 apiRouter.use("/coupons", couponsRouter);
 apiRouter.use("/admin/coupons", adminCouponsRouter);
-apiRouter.use("/", checkoutRouter);
-apiRouter.use("/", sellersRouter);
+apiRouter.use("/admin", adminRouter);
+apiRouter.use("/ai", aiRouter);
 apiRouter.use("/seller", sellerRouter);
 apiRouter.use("/seller-applications", sellerApplicationsRouter);
+apiRouter.use("/", checkoutRouter);
+apiRouter.use("/", sellersRouter);
